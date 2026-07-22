@@ -1,108 +1,61 @@
-```
-                                  @@@@@@@@@@@
-                                @@@@@@@@@@@@@@@
-                               @@@@         @@@@
-                              @@@@           @@@@
-                            @@@@               @@@@
-                           @@@@@               @@@@@
-                          @@@@@@               @@@@@@
-                        @@@@@@  (((((((((((((((  @@@@@@
-                       @@@@  (((((((((((((((((((((  @@@@
-                     @@@@  (((((((((((((((((((((((((  @@@@
-                    @@@@ (((((((((           ((((((((( @@@@
-                  @@@@@ ((((((((               (((((((( @@@@@
-                 @@@@@@ ((((((((               (((((((( @@@@@@
-               @@@@@@@  ((((((((               ((((((((  @@@@@@@
-              @@@@      ((((((((               ((((((((      @@@@
-             @@@@        (((((((((           (((((((((        @@@@
-           @@@@            (((((((((((((((((((((((((            @@@@
-          @@@@               (((((((((((((((((((((               @@@@
-          @@@@                  (((((((((((((((                  @@@@
-            @@@@         @@@@@@@@@@@@   @@@@@@@@@@@@         @@@@
-             @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+<p align="center">
+  <img src="./assets/o11y-observability-eye.png" width="640" alt="An eye surrounded by traces, metrics, and logs — the o11y.dev observability mark">
+</p>
 
-                    (((   (((                   @@
-         @@@@@@@@ **.(( ** (( @@    @@    @@@@@@@@  @@@@@@@  @@    @@
-         @@    @@    ((    (( @@    @@    @@    @@  @@@@@@@   @@@@@@
-         @@@@@@@@    ((    (( @@@@@@@@ @@  @@@@@@@  @@@@@@@    @@@@
-                               @@@@@@@
-```
+<h1 align="center">o11y.dev</h1>
 
-# o11y.dev 🔭
+<p align="center">
+  <strong>OpenTelemetry-native observability for AI engineering.</strong><br>
+  Capture what agents do. Turn evidence into improvement. Give agents the knowledge to instrument everything else.
+</p>
 
-**Observability for AI engineering workflows**
-
-o11y.dev helps teams see **where tokens, retries, tool failures, and latency actually go** across tools like Claude Code, GitHub Copilot, Gemini CLI, Codex, and Cursor.
-
-Instead of guessing why an agent hit limits, got stuck in a loop, or quietly burned budget, you can capture telemetry locally, inspect it with `reflect`, and route it through infrastructure you control.
-
-## ⚡ Fastest way to try it
+## Start local
 
 ```bash
 pipx install o11y-reflect
 reflect setup
-reflect --demo
+reflect
 ```
 
-`reflect setup` wires supported agents, starts a local OTLP gateway on `127.0.0.1:4317` and `127.0.0.1:4318`, and writes telemetry to `~/.reflect/state/`.
+`reflect setup` connects supported coding agents to a local OTLP gateway. `reflect` then opens a local report backed by evidence on your machine.
 
-## 🏢 Built for teams, usable today
+**No hosted backend. No account. Local by default.**
 
-- **Local-first by default** for fast evaluation and developer trust
-- **Shared gateway path** when teams want centralized forwarding and observability
-- **No forced SaaS control plane** to get value from the product
-- **Current maturity, clear direction**: practical now for engineering teams, expanding toward enterprise rollout patterns
+## One footprint, three projects
 
-## ✨ Recent developments
+| Project | Role | What it does |
+| --- | --- | --- |
+| 🔭 **[reflect](https://github.com/o11y-dev/reflect)** | **Understand and improve** | Unifies agent telemetry and local sessions into reports and an evidence-backed behavioral graph. Find token burn, tool and MCP failures, retries, loops, context loss, and reusable workflows or skills. |
+| 🪝 **[opentelemetry-hooks](https://github.com/o11y-dev/opentelemetry-hooks)** | **Capture and control** | Turns agent lifecycle events into canonical OpenTelemetry traces and logs. Export to Reflect or any OTLP-compatible backend. |
+| 🧠 **[opentelemetry-skill](https://github.com/o11y-dev/opentelemetry-skill)** | **Instrument with expertise** | Gives coding agents reusable guidance for Collector pipelines, sampling, cardinality, security, troubleshooting, and production observability design. |
 
-- **Local OTLP gateway** with `reflect gateway {start|stop|status}`
-- **Health and drift checks** with `reflect doctor` and `reflect update`
-- **Reusable skill extraction** from session history with `reflect skills`
-- **Hosted and local dashboards** from the same local-first telemetry pipeline
+```text
+AI coding agents
+      ↓  native OpenTelemetry + hooks
+local OTLP gateway
+      ↓
+Reflect evidence, reports, workflows, and skills
+      ↓
+better agent and team engineering loops
+```
 
-## 🚀 Featured Projects
+## Coverage today
 
-* 🔭 **[reflect](https://github.com/o11y-dev/reflect)**  
-  *The main entry point.* Install telemetry, run `reflect gateway`, compare agents, inspect token/tool behavior, and render terminal, markdown, or hosted dashboard views.
+- **Capture:** hooks support Antigravity, Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, and Windsurf.
+- **Analyze:** Reflect has verified paths for Claude Code, Codex, Copilot, Cursor, and Gemini CLI, using the strongest available mix of native OTel, hooks, and local session data.
+- **Apply:** the OpenTelemetry skill packages production guidance for Claude, Codex, Cursor, Copilot, and other skill-aware agents.
 
-* 🪝 **[opentelemetry-hooks](https://github.com/o11y-dev/opentelemetry-hooks)**  
-  *The capture layer when you need control.* Add hook-based spans, logs, and process-boundary observability for AI tools.
+## From one developer to a team
 
-* 🧠 **[opentelemetry-skill](https://github.com/o11y-dev/opentelemetry-skill)**  
-  *The observability guide.* Helps configure native OpenTelemetry first and use hooks only when you need more control.
+- Keep telemetry and reports on the workstation for private evaluation.
+- Forward standard OTLP signals into the observability stack your team already operates.
+- Preserve successful procedures as reviewable workflows and versioned skills.
+- Measure whether agent behavior improves instead of relying on anecdotes.
 
-## 🎯 What you should understand in seconds
+Everything is built around open standards: **OpenTelemetry, OTLP, and portable agent skills**.
 
-- this is for engineering teams adopting AI coding tools
-- this helps explain limits, retries, loops, spend, and tool failure patterns
-- `reflect` is the easiest place to start
-- nothing needs a cloud account to get value locally
-- the architecture can grow from individual use to team-level telemetry
+## Contribute
 
-## 📊 What you get
+Explore the projects, try the local setup, open an issue, or send a pull request. Start with **[Reflect](https://github.com/o11y-dev/reflect)** when you want the complete local experience.
 
-- local-first telemetry capture and analysis
-- terminal dashboard, markdown report, and browser dashboard output
-- side-by-side agent comparison across supported tools
-- actionable recommendations from your own workflow data
-
-## 🧭 Deployment shape
-
-- **Developer workstation**: `reflect` + local gateway + local state
-- **Team/shared path**: OTLP into `reflect gateway` for forwarding into Coralogix
-- **Instrumentation choice**: native OpenTelemetry first, hooks when deeper control is needed
-
-## 🧭 Product shape
-
-- **`reflect`** = setup, analysis, and reporting
-- **`reflect gateway`** = local OTLP intake on `4317/4318`
-- **`~/.reflect/state/`** = default local trace, log, and session storage
-- **`opentelemetry-hooks`** = control-loop and capture layer
-- **`opentelemetry-skill`** = setup guidance
-
-## 🤝 Contribute
-
-We are actively building the local-first path for understanding AI workflow behavior. Explore the repos, test the setup, open issues, or send PRs.
-  
----
-*Visit our [repositories](https://github.com/orgs/o11y-dev/repositories) to see what we're working on today.*
+Questions or collaboration: **[contact@o11y.dev](mailto:contact@o11y.dev)**
