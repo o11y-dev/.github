@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="./assets/o11y-observability-eye-compact.png" width="480" alt="An eye surrounded by traces, metrics, and logs — the o11y.dev observability mark">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/o11y-observability-eye-transparent-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/o11y-observability-eye-transparent.png">
+    <img src="./assets/o11y-observability-eye-transparent.png" width="480" alt="An eye surrounded by traces, metrics, and logs — the o11y.dev observability mark">
+  </picture>
 </p>
 
 <h1 align="center">o11y.dev</h1>
