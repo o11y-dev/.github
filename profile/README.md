@@ -58,6 +58,10 @@ better agent and team engineering loops
 
 Everything is built around open standards: **OpenTelemetry, OTLP, and portable agent skills**.
 
+## Consulting
+
+[**Federated Observability Architecture Review**](https://github.com/o11y-dev/.github/blob/main/services/federated-observability-review.md). Bring one log dataset and three incident queries. Get a recommendation on what to index, what to query in place, and how to test cost, latency, and regional access.
+
 ## Contribute
 
 Explore the projects, try the local setup, open an issue, or send a pull request. Start with **[Reflect](https://github.com/o11y-dev/reflect)** when you want the complete local experience.
